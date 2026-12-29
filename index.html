@@ -309,6 +309,8 @@
   .filters{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
   .filters label{font-size:13px;font-weight:800;color:var(--muted);display:block}
   .filters label select,.filters label input{margin-top:5px;font-weight:500}
+  #recFilters{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:860px){#recFilters{grid-template-columns:1fr 1fr}}
   .filter-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 6px}
   .filter-bar .count{font-weight:800;font-size:15.5px}
 
@@ -644,66 +646,69 @@
     footer::before{font-size:84px}
   }
 
-  /* ---------- date filter ---------- */
-  .datebar{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;color:#eef2f8;
-    padding:15px 18px 16px;margin-bottom:28px;
-    background:radial-gradient(560px 240px at 92% -30%,rgba(91,147,230,.5),transparent 62%),
-      radial-gradient(380px 220px at -4% 120%,rgba(216,162,74,.22),transparent 65%),
+  /* ---------- section definitions (plain-English, jargon sections only) ---------- */
+  .sec-def{color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.5;
+    margin:-5px 0 15px;max-width:82ch}
+  .att .att-def{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.5;margin-top:5px}
+
+  /* ---------- per-section date filter (submissions sections only) ---------- */
+  .sec-date{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;color:#eef2f8;
+    padding:11px 14px 12px;margin-bottom:16px;
+    background:radial-gradient(420px 180px at 94% -40%,rgba(91,147,230,.5),transparent 62%),
+      radial-gradient(300px 170px at -4% 130%,rgba(216,162,74,.2),transparent 65%),
       linear-gradient(115deg,#081a38 0%,#0e2a57 52%,#1d4f9c 100%);
-    box-shadow:0 16px 34px rgba(8,26,56,.26)}
-  .datebar::before{content:"ADS" / "";position:absolute;z-index:0;right:10px;top:50%;pointer-events:none;
+    box-shadow:0 10px 24px rgba(8,26,56,.22)}
+  .sec-date::before{content:"ADS" / "";position:absolute;z-index:0;right:8px;top:50%;pointer-events:none;
     transform:translateY(-52%) scaleX(1.55);white-space:nowrap;font-family:"Barlow Condensed",sans-serif;
-    font-weight:700;line-height:.8;font-size:104px;letter-spacing:.18em;text-indent:.18em;color:rgba(255,255,255,.055)}
-  .datebar>*{position:relative;z-index:1}
-  .db-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-  .db-label{display:inline-flex;align-items:center;gap:9px;font-family:"Barlow Condensed",sans-serif;
-    font-weight:700;font-size:19px;letter-spacing:.09em;text-transform:uppercase;color:#fff;white-space:nowrap}
-  .db-label svg{width:19px;height:19px;color:#e8b45a}
-  .db-label small{display:block;font-family:"Barlow",sans-serif;font-size:11px;font-weight:700;
+    font-weight:700;line-height:.8;font-size:74px;letter-spacing:.18em;text-indent:.18em;color:rgba(255,255,255,.05)}
+  .sec-date>*{position:relative;z-index:1}
+  .sd-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px}
+  .sd-label{display:inline-flex;align-items:center;gap:8px;font-family:"Barlow Condensed",sans-serif;
+    font-weight:700;font-size:17px;letter-spacing:.09em;text-transform:uppercase;color:#fff;white-space:nowrap}
+  .sd-label svg{width:17px;height:17px;color:#e8b45a;flex:none}
+  .sd-label small{display:block;font-family:"Barlow",sans-serif;font-size:10.5px;font-weight:700;
     letter-spacing:.07em;color:#9fb8dd;text-transform:uppercase;margin-top:1px}
-  .db-presets{display:flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px}
-  .db-preset{border:0;background:transparent;color:#cfe0f7;border-radius:999px;padding:8px 15px;
-    font-weight:700;font-size:14px;cursor:pointer;min-height:38px;white-space:nowrap;
+  .sd-presets{display:flex;flex-wrap:wrap;gap:3px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px}
+  .sd-preset{border:0;background:transparent;color:#cfe0f7;border-radius:999px;padding:6px 12px;
+    font-weight:700;font-size:13.5px;cursor:pointer;min-height:34px;white-space:nowrap;
     transition:background .18s,color .18s,transform .18s}
-  .db-preset:hover{color:#fff;background:rgba(255,255,255,.14)}
-  .db-preset:active{transform:scale(.97)}
-  .db-preset[aria-pressed="true"]{background:linear-gradient(180deg,#ffd97a,#e8b45a);color:#2a1e04;
+  .sd-preset:hover{color:#fff;background:rgba(255,255,255,.14)}
+  .sd-preset:active{transform:scale(.97)}
+  .sd-preset[aria-pressed="true"]{background:linear-gradient(180deg,#ffd97a,#e8b45a);color:#2a1e04;
     box-shadow:0 4px 14px rgba(232,180,90,.35)}
-  .db-read{margin-left:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .db-range{font-size:14px;font-weight:600;color:#cfe0f7;white-space:nowrap}
-  .db-range b{font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:700;color:#fff;letter-spacing:.02em}
-  .db-range .db-sep{color:#e8b45a;font-weight:800;margin:0 2px}
-  .db-reset{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;
-    padding:7px 15px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:38px;transition:background .18s,border-color .18s}
-  .db-reset:hover{background:rgba(255,255,255,.14);border-color:#e8b45a}
-  .db-custom{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin-top:14px;
-    padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
-  .db-custom[hidden]{display:none}
-  .db-custom label{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8b45a}
-  .db-custom input[type="date"]{display:block;margin-top:5px;background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:9px 12px;color:#fff;
-    font-weight:700;min-height:42px;color-scheme:dark}
-  .db-custom input[type="date"]:focus{outline:2px solid #e8b45a;outline-offset:1px;border-color:transparent}
-  .db-arrow{color:#9fb8dd;font-weight:800;padding-bottom:11px}
-  .db-hint{font-size:13px;font-weight:600;color:#cfe0f7;padding-bottom:11px}
-  @keyframes dbPop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
-  .db-pop{display:inline-block;animation:dbPop .38s ease}
-  @media (prefers-reduced-motion:reduce){.db-pop{animation:none}.db-preset{transition:none}}
-  .chart{justify-content:center}
-  .chart .day{max-width:76px}
-  .chart-empty{align-self:center;color:var(--muted);font-weight:700;font-size:15px;padding:20px 0}
-  @media (max-width:860px){.db-read{margin-left:0}}
+  .sd-read{margin-left:auto;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  .sd-range{font-size:13.5px;font-weight:600;color:#cfe0f7;white-space:nowrap}
+  .sd-range b{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;color:#fff;letter-spacing:.02em}
+  .sd-range .sd-sep{color:#e8b45a;font-weight:800;margin:0 2px}
+  .sd-reset{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;
+    padding:5px 13px;font-weight:800;font-size:13px;cursor:pointer;min-height:34px;transition:background .18s,border-color .18s}
+  .sd-reset:hover{background:rgba(255,255,255,.14);border-color:#e8b45a}
+  .sd-custom{display:flex;flex-wrap:wrap;align-items:flex-end;gap:9px 13px;margin-top:11px;
+    padding-top:11px;border-top:1px solid rgba(255,255,255,.16)}
+  .sd-custom[hidden]{display:none}
+  .sd-custom label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8b45a}
+  .sd-custom input[type="date"]{display:block;margin-top:4px;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:7px 10px;color:#fff;
+    font-weight:700;min-height:38px;color-scheme:dark}
+  .sd-custom input[type="date"]:focus{outline:2px solid #e8b45a;outline-offset:1px;border-color:transparent}
+  .sd-arrow{color:#9fb8dd;font-weight:800;padding-bottom:9px}
+  .sd-hint{font-size:12.5px;font-weight:600;color:#cfe0f7;padding-bottom:9px}
+  @keyframes sdPop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+  .sd-pop{display:inline-block;animation:sdPop .38s ease}
+  @media (prefers-reduced-motion:reduce){.sd-pop{animation:none}.sd-preset{transition:none}}
+  @media (max-width:860px){.sd-read{margin-left:0}}
   @media (max-width:640px){
-    .datebar{padding:14px 14px 15px;margin-bottom:22px;border-radius:16px}
-    .db-presets{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;width:100%}
-    .db-preset{padding:8px 4px;font-size:13px}
-    .db-read{width:100%;justify-content:space-between;gap:10px}
-    .db-range{white-space:normal;font-size:13px}
-    .db-range b{font-size:20px}
-    .db-custom label{flex:1;min-width:0}
-    .db-custom input[type="date"]{width:100%}
-    .db-hint{width:100%;padding-bottom:0}
+    .sec-date{padding:11px 12px 12px;border-radius:13px}
+    .sd-presets{display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;width:100%}
+    .sd-preset{padding:7px 3px;font-size:12.5px}
+    .sd-read{width:100%;justify-content:space-between;gap:9px}
+    .sd-range{white-space:normal;font-size:12.5px}
+    .sd-range b{font-size:19px}
+    .sd-custom label{flex:1;min-width:0}
+    .sd-custom input[type="date"]{width:100%}
+    .sd-hint{width:100%;padding-bottom:0}
+    .sec-def{font-size:13.5px}
   }
 </style>
 </head>
@@ -735,29 +740,6 @@
 </nav>
 
 <main class="wrap">
-  <div class="datebar" role="region" aria-label="Filter dashboard by date">
-    <div class="db-row">
-      <span class="db-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Date<small>by date applied</small></span></span>
-      <div class="db-presets" role="group" aria-label="Date range presets">
-        <button type="button" class="db-preset" data-preset="all" aria-pressed="true">All time</button>
-        <button type="button" class="db-preset" data-preset="today" aria-pressed="false">Today</button>
-        <button type="button" class="db-preset" data-preset="last7" aria-pressed="false">Last 7 days</button>
-        <button type="button" class="db-preset" data-preset="last30" aria-pressed="false">Last 30 days</button>
-        <button type="button" class="db-preset" data-preset="month" aria-pressed="false">This month</button>
-        <button type="button" class="db-preset" data-preset="custom" aria-pressed="false">Custom</button>
-      </div>
-      <div class="db-read">
-        <span class="db-range" id="dbRange" aria-live="polite"></span>
-        <button type="button" class="db-reset" id="dbReset" hidden>Reset</button>
-      </div>
-    </div>
-    <div class="db-custom" id="dbCustom" hidden>
-      <label>From<input type="date" id="dbFrom" aria-label="From date" min="2026-11-29" max="2026-12-28" value="2026-12-01"></label>
-      <span class="db-arrow" aria-hidden="true">&rarr;</span>
-      <label>To<input type="date" id="dbTo" aria-label="To date" min="2026-11-29" max="2026-12-28" value="2026-12-28"></label>
-      <span class="db-hint">Data runs Dec 1&ndash;28, 2026</span>
-    </div>
-  </div>
   <!-- ================= OVERVIEW ================= -->
   <div id="view-overview">
     <section aria-label="Headline numbers">
@@ -795,6 +777,7 @@
 
     <section aria-label="Marketing funnel">
       <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2>Funnel</h2><p class="sec-sub" id="funnelSub">621 submissions · cumulative by stage</p></div>
+      <p class="sec-def">How submissions move step by step &mdash; applied to a vendor, vendor replied, rate agreed, sent to the client, then interview. Each step counts everyone who reached it or went further.</p>
       <div class="two-col">
         <div class="card">
           <div id="funnel"></div>
@@ -809,6 +792,7 @@
 
     <section aria-label="Submission activity">
       <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2>Activity by day</h2><p class="sec-sub" id="activitySub">Dec 1–28 · Rohait from Dec 10</p></div>
+      <p class="sec-def">How many submissions were made on each day, by the date applied &mdash; each bar is split by recruiter.</p>
       <div class="card">
         <div class="axis-lab">Submissions / day</div>
         <div class="chart" id="chart" role="img" aria-label="Stacked bar chart of submissions per day from December 1 to 28, by recruiter"></div>
@@ -836,8 +820,21 @@
     </section>
 
     <section id="explorer" aria-label="Explore submissions">
-      <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2>All submissions</h2><p class="sec-sub" id="explorerSub">621 rows · filter &amp; search</p></div>
+      <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2>Overall submissions</h2><p class="sec-sub" id="explorerSub">621 rows · Dec 1–28 · filter &amp; search</p></div>
       <div class="card">
+        <div class="sec-date" data-sec-date="overall" role="region" aria-label="Filter overall submissions by date applied">
+          <div class="sd-row">
+            <span class="sd-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Date<small>by date applied</small></span></span>
+            <div class="sd-presets" role="group" aria-label="Date range presets"><button type="button" class="sd-preset" data-preset="all" aria-pressed="true">All time</button><button type="button" class="sd-preset" data-preset="today" aria-pressed="false">Today</button><button type="button" class="sd-preset" data-preset="last7" aria-pressed="false">Last 7 days</button><button type="button" class="sd-preset" data-preset="last30" aria-pressed="false">Last 30 days</button><button type="button" class="sd-preset" data-preset="month" aria-pressed="false">This month</button><button type="button" class="sd-preset" data-preset="custom" aria-pressed="false">Custom</button></div>
+            <div class="sd-read"><span class="sd-range" data-sd-range aria-live="polite"></span><button type="button" class="sd-reset" data-sd-reset hidden>Reset</button></div>
+          </div>
+          <div class="sd-custom" data-sd-custom hidden>
+            <label>From<input type="date" data-sd-from aria-label="From date" min="2026-11-29" max="2026-12-28" value="2026-12-01"></label>
+            <span class="sd-arrow" aria-hidden="true">&rarr;</span>
+            <label>To<input type="date" data-sd-to aria-label="To date" min="2026-11-29" max="2026-12-28" value="2026-12-28"></label>
+            <span class="sd-hint">Data runs Dec 1&ndash;28, 2026</span>
+          </div>
+        </div>
         <div class="filters">
           <label>Recruiter<select id="fRecruiter"></select></label>
           <label>Source mailbox<select id="fMailbox"></select></label>
@@ -930,6 +927,7 @@
 
     <section aria-label="Team time of day and heatmap">
       <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2>Team rhythm</h2><p class="sec-sub" id="efTeamSub">979 emails · peak 8–9 a.m. · quietest 4–5 p.m.</p></div>
+      <p class="sec-def">When during the working day the team sends its emails &mdash; the busy hours and the quiet hours.</p>
       <div class="two-col">
         <div class="card">
           <h3 style="font-size:24px;font-weight:700;margin-bottom:8px">Team by hour</h3>
@@ -972,6 +970,7 @@
       <div class="two-col">
         <div>
           <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2 id="recFunnelTitle">Funnel</h2></div>
+          <p class="sec-def">How submissions move step by step &mdash; applied to a vendor, vendor replied, rate agreed, sent to the client, then interview. Each step counts everyone who reached it or went further.</p>
           <div class="card"><div id="recFunnel"></div><p class="note" id="recFunnelNote"></p></div>
         </div>
         <div>
@@ -983,6 +982,7 @@
 
     <section aria-label="Recruiter activity by day">
       <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2 id="recChartTitle">Activity by day</h2><p class="sec-sub" id="recChartSub"></p></div>
+      <p class="sec-def">How many submissions were made on each day, by the date applied.</p>
       <div class="card">
         <div class="axis-lab">Submissions / day</div>
         <div class="chart" id="recChart" role="img" aria-label="Bar chart of this recruiter's submissions per day"></div>
@@ -1008,9 +1008,22 @@
     </section>
 
     <section id="recExplorer" aria-label="Recruiter submissions">
-      <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2 id="recTableTitle">Submissions</h2><p class="sec-sub">Filter &amp; search</p></div>
+      <div class="sec-head"><span class="rule" aria-hidden="true"></span><h2 id="recTableTitle">Submissions</h2><p class="sec-sub" id="recTableSub">Filter &amp; search</p></div>
       <div class="card">
-        <div class="filters" style="grid-template-columns:repeat(4,1fr)" id="recFilters">
+        <div class="sec-date" data-sec-date="recruiter" role="region" aria-label="Filter this recruiter’s submissions by date applied">
+          <div class="sd-row">
+            <span class="sd-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Date<small>by date applied</small></span></span>
+            <div class="sd-presets" role="group" aria-label="Date range presets"><button type="button" class="sd-preset" data-preset="all" aria-pressed="true">All time</button><button type="button" class="sd-preset" data-preset="today" aria-pressed="false">Today</button><button type="button" class="sd-preset" data-preset="last7" aria-pressed="false">Last 7 days</button><button type="button" class="sd-preset" data-preset="last30" aria-pressed="false">Last 30 days</button><button type="button" class="sd-preset" data-preset="month" aria-pressed="false">This month</button><button type="button" class="sd-preset" data-preset="custom" aria-pressed="false">Custom</button></div>
+            <div class="sd-read"><span class="sd-range" data-sd-range aria-live="polite"></span><button type="button" class="sd-reset" data-sd-reset hidden>Reset</button></div>
+          </div>
+          <div class="sd-custom" data-sd-custom hidden>
+            <label>From<input type="date" data-sd-from aria-label="From date" min="2026-11-29" max="2026-12-28" value="2026-12-01"></label>
+            <span class="sd-arrow" aria-hidden="true">&rarr;</span>
+            <label>To<input type="date" data-sd-to aria-label="To date" min="2026-11-29" max="2026-12-28" value="2026-12-28"></label>
+            <span class="sd-hint">Data runs Dec 1&ndash;28, 2026</span>
+          </div>
+        </div>
+        <div class="filters" id="recFilters">
           <label>Consultant<select id="rfConsultant"></select></label>
           <label>Status<select id="rfStatus"></select></label>
           <label id="rfMailboxWrap">Source mailbox<select id="rfMailbox"></select></label>
@@ -1051,32 +1064,107 @@ var ROWS = RAW.map(function(a){return {recruiter:a[0],mailbox:a[1],consultant:a[
 var AS_OF = "2026-12-28";
 var ALL_ROWS = ROWS;
 var DATA_FROM = "2026-12-01";
-/* Global date filter, anchored to the snapshot date (Dec 28, 2026) so
-   "Today" means the latest data day. Filters submissions by date applied;
-   email frequency by sent date. */
-var DATE = {preset:"all", from:DATA_FROM, to:AS_OF};
-function isAllTime(){return DATE.preset==="all";}
-function inRange(iso){return !!iso && iso>=DATE.from && iso<=DATE.to;}
+/* Per-section date filters, anchored to the snapshot date (Dec 28, 2026) so
+   "Today" means the latest data day. Each submissions section keeps its own
+   range, by date applied: Overall (overview) and one per recruiter.
+   Everything else on the dashboard always shows the full Dec 1-28 snapshot. */
 function shiftDate(iso,days){
   var d=new Date(Date.parse(iso+"T00:00:00Z")+days*86400000);
   return d.toISOString().slice(0,10);
 }
-function rangeLabel(){
-  if(DATE.from===DATE.to) return fmtDate(DATE.from)+", 2026";
-  var sameMonth=DATE.from.slice(0,7)===DATE.to.slice(0,7);
-  return fmtDate(DATE.from)+(sameMonth?"":"")+"–"+(sameMonth?(+DATE.to.slice(8)):fmtDate(DATE.to))+", 2026";
+function fmtRange(from,to){
+  if(from===to) return fmtDate(from)+", 2026";
+  var sameMonth=from.slice(0,7)===to.slice(0,7);
+  return fmtDate(from)+"\u2013"+(sameMonth?(+to.slice(8)):fmtDate(to))+", 2026";
 }
-function rangeShort(){
-  if(DATE.from===DATE.to) return fmtDate(DATE.from);
-  var sameMonth=DATE.from.slice(0,7)===DATE.to.slice(0,7);
-  return fmtDate(DATE.from)+"–"+(sameMonth?(+DATE.to.slice(8)):fmtDate(DATE.to));
+function fmtRangeShort(from,to){
+  if(from===to) return fmtDate(from);
+  var sameMonth=from.slice(0,7)===to.slice(0,7);
+  return fmtDate(from)+"\u2013"+(sameMonth?(+to.slice(8)):fmtDate(to));
 }
-function rangeDays(){
-  var a=DATE.from<DATA_FROM?DATA_FROM:DATE.from, b=DATE.to>AS_OF?AS_OF:DATE.to, out=[];
-  if(a>b) return out;
-  for(var d=a;d<=b;d=shiftDate(d,1)) out.push(d);
+function allDays(){
+  var out=[];
+  for(var d=DATA_FROM;d<=AS_OF;d=shiftDate(d,1)) out.push(d);
   return out;
 }
+var SEC_DATE={};
+["overall","Suresh","Kranthi","Rohait","Ashok"].forEach(function(k){
+  SEC_DATE[k]={preset:"all",from:DATA_FROM,to:AS_OF};
+});
+var DATE_PRESETS={
+  all:function(){return [DATA_FROM,AS_OF];},
+  today:function(){return [AS_OF,AS_OF];},
+  last7:function(){return [shiftDate(AS_OF,-6),AS_OF];},
+  last30:function(){return [shiftDate(AS_OF,-29),AS_OF];},
+  month:function(){return [AS_OF.slice(0,8)+"01",AS_OF];}
+};
+function secPool(key,rows){
+  var st=SEC_DATE[key];
+  if(!st||st.preset==="all") return rows;
+  return rows.filter(function(r){return !!r.applied&&r.applied>=st.from&&r.applied<=st.to;});
+}
+function secBaseRows(key){return key==="overall"?ALL_ROWS:rowsOf(key);}
+/* Sync one date strip's pills/readout to its section's stored range.
+   which = "overall" (overview) or "recruiter" (current recruiter's page). */
+function syncSecDateUI(which){
+  var box=document.querySelector('[data-sec-date="'+which+'"]');
+  if(!box) return;
+  var key=which==="overall"?"overall":currentRec;
+  if(!key||!SEC_DATE[key]) return;
+  var st=SEC_DATE[key];
+  box.querySelectorAll("[data-preset]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-preset")===st.preset?"true":"false");
+  });
+  box.querySelector("[data-sd-custom]").hidden=st.preset!=="custom";
+  box.querySelector("[data-sd-reset]").hidden=st.preset==="all";
+  if(st.preset==="custom"){
+    box.querySelector("[data-sd-from]").value=st.from;
+    box.querySelector("[data-sd-to]").value=st.to;
+  }
+  if(which==="recruiter")
+    box.setAttribute("aria-label","Filter "+key+"\u2019s submissions by date applied");
+  var n=secPool(key,secBaseRows(key)).length;
+  box.querySelector("[data-sd-range]").innerHTML=
+    '<b class="sd-pop num">'+n+'</b> submission'+(n===1?"":"s")+' <span class="sd-sep">\u00b7</span> '+fmtRange(st.from,st.to);
+}
+function applySecDate(which,preset,from,to){
+  var key=which==="overall"?"overall":currentRec;
+  if(!key||!SEC_DATE[key]) return;
+  SEC_DATE[key]={preset:preset,from:from,to:to};
+  syncSecDateUI(which);
+  if(which==="overall"){refillExplorerSelects();renderExplorer();}
+  else{refillRecSelects();renderRecTable();}
+}
+document.querySelectorAll("[data-sec-date]").forEach(function(box){
+  var which=box.getAttribute("data-sec-date");
+  box.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var preset=btn.getAttribute("data-preset");
+      if(preset==="custom"){
+        var f=box.querySelector("[data-sd-from]").value||DATA_FROM;
+        var t=box.querySelector("[data-sd-to]").value||AS_OF;
+        if(f>t){var tmp=f;f=t;t=tmp;
+          box.querySelector("[data-sd-from]").value=f;box.querySelector("[data-sd-to]").value=t;}
+        applySecDate(which,"custom",f,t);
+      }else{
+        var r=DATE_PRESETS[preset]();
+        applySecDate(which,preset,r[0],r[1]);
+      }
+    });
+  });
+  ["[data-sd-from]","[data-sd-to]"].forEach(function(sel){
+    box.querySelector(sel).addEventListener("change",function(){
+      var f=box.querySelector("[data-sd-from]").value, t=box.querySelector("[data-sd-to]").value;
+      if(!f||!t) return;
+      if(f>t){var tmp=f;f=t;t=tmp;
+        box.querySelector("[data-sd-from]").value=f;box.querySelector("[data-sd-to]").value=t;}
+      applySecDate(which,"custom",f,t);
+    });
+  });
+  box.querySelector("[data-sd-reset]").addEventListener("click",function(){
+    applySecDate(which,"all",DATA_FROM,AS_OF);
+  });
+});
 var RECRUITERS = ["Suresh","Kranthi","Rohait","Ashok"];
 var REC = {
   Suresh:{color:"#2456a6",title:"Sr Sales Manager",initials:"S",
@@ -1139,10 +1227,10 @@ function funnelOf(rows){
 }
 function followDue(rows){return rows.filter(function(r){return r.follow&&r.follow<=AS_OF&&r.status!=="No Response - Closed"&&r.status!=="Rejected";}).length;}
 function followDueFor(rec,rows){
-  return (isAllTime()&&META[rec]&&META[rec].followUpsDue!=null)?META[rec].followUpsDue:followDue(rows);
+  return (META[rec]&&META[rec].followUpsDue!=null)?META[rec].followUpsDue:followDue(rows);
 }
 function vendorsFor(rec,rows){
-  if(isAllTime()&&META[rec]) return META[rec].vendors;
+  if(META[rec]) return META[rec].vendors;
   var seen={}; rows.forEach(function(r){var v=r.vendor.trim().toLowerCase(); if(v)seen[v]=1;});
   return Object.keys(seen).length;
 }
@@ -1171,8 +1259,7 @@ function overviewLedeHTML(){
   "<span><b>"+F.engaged+"</b> vendor responses ("+pct(F.engaged,ROWS.length)+"%)</span><span class=\"sep\">/</span>"+
   "<span><b>"+F.client+"</b> to client</span><span class=\"sep\">/</span>"+
   "<span><b>"+F.interview+"</b> interviews</span><span class=\"sep\">/</span>"+
-  "<span><b>"+due+"</b> follow-ups due</span>"+
-  (isAllTime()?"":"<span class=\"sep\">/</span><span>"+rangeShort()+"</span>");
+  "<span><b>"+due+"</b> follow-ups due</span>";
 }
 
 document.getElementById("navLinks").innerHTML =
@@ -1194,10 +1281,9 @@ function renderLedeNav(){
   var ce=document.querySelector('[data-navcount="consultants"]');
   if(ce) ce.textContent=namedConsultantCount;
   var ee=document.querySelector('[data-navcount="email"]');
-  if(ee&&typeof EF_DAYS!=="undefined") ee.textContent=efRangeTotal();
-  document.getElementById("footNote").textContent=isAllTime()
-    ? "621 tracker rows · 776 vendor contacts · statuses from mailbox evidence. Snapshot Dec 28, 2026."
-    : "Showing "+ROWS.length+" of 621 submissions · "+rangeLabel()+" · statuses from mailbox evidence. Snapshot Dec 28, 2026.";
+  if(ee&&typeof EF_DAYS!=="undefined") ee.textContent=efGrandTotal();
+  document.getElementById("footNote").textContent=
+    "621 tracker rows · 776 vendor contacts · statuses from mailbox evidence. Snapshot Dec 28, 2026.";
 }
 var currentView=null;
 renderLedeNav();
@@ -1227,7 +1313,7 @@ function kpiHTML(k){
 }
 function renderKpis(){
 var kpis=[
-  {v:ROWS.length,l:"Submissions",d:rangeShort()+" · 4 recruiters",kc:"#b23a2e",icon:"send",ring:isAllTime()?100:pct(ROWS.length,ALL_ROWS.length),ringLabel:ROWS.length+" of "+ALL_ROWS.length+" submissions"},
+  {v:ROWS.length,l:"Submissions",d:"Dec 1–28 · 4 recruiters",kc:"#b23a2e",icon:"send",ring:100,ringLabel:ROWS.length+" submissions"},
   {v:F.engaged+"<small>"+pct(F.engaged,ROWS.length)+"%</small>",l:"Vendor responded",d:"Replied or further",kc:"#2f6fd0",icon:"reply",ring:pct(F.engaged,ROWS.length),ringLabel:pct(F.engaged,ROWS.length)+"% of submissions"},
   {v:C["Offer - Rate Discussion"],l:"Rate discussion",d:"Rate / RTR now",kc:"#d98a06",icon:"tag",ring:pct(C["Offer - Rate Discussion"],ROWS.length),ringLabel:pct(C["Offer - Rate Discussion"],ROWS.length)+"% of submissions"},
   {v:F.client,l:"To client",d:"Incl. "+F.interview+" interviews",kc:"#146c3c",icon:"building",ring:Math.max(4,pct(F.client,ROWS.length)),ringLabel:pct(F.client,ROWS.length)+"% of submissions"},
@@ -1255,8 +1341,8 @@ function renderPerf(){
   var totInt=data.reduce(function(a,x){return a+x.f.interview;},0);
   var totDue=data.reduce(function(a,x){return a+x.due;},0);
   document.getElementById("perfSub").textContent=
-    (isAllTime()?"Through Dec 28":rangeLabel())+" · Advanced = rate / client / interview";
-  var pk=document.getElementById("perfPrK"); if(pk) pk.textContent=rangeShort();
+    "Through Dec 28 · Advanced = rate / client / interview";
+  var pk=document.getElementById("perfPrK"); if(pk) pk.textContent="Dec 1–28";
   function pt(icon,value,label){
     return '<div class="perf-total"><span class="perf-ico" aria-hidden="true">'+iconSVG(icon)+'</span>'+
       '<div class="pt"><div class="v num">'+value+'</div><div class="l">'+label+'</div></div></div>';
@@ -1295,27 +1381,27 @@ function renderPerf(){
     var topLine=x.tops.length
       ? x.tops.map(function(t){return '<b>'+esc(t.name)+' '+t.n+'</b>';}).join(" · ")
         +(x.blank?' · <b>'+x.blank+'</b> rows unnamed':"")
-      : "No submissions in this range";
+      : "No submissions";
     var share=x.tops.length===2?pct(x.tops[0].n+x.tops[1].n,x.rows.length):0;
     return '<article class="verdict" style="--rc:'+REC[x.rec].color+'">'+
       '<h3><span class="avatar" aria-hidden="true">'+avatarImg(x.rec)+'</span>'+
-      '<a href="#/recruiter/'+x.rec.toLowerCase()+'" data-nav="'+x.rec+'">'+(isAllTime()?titles[x.rec]:x.rec)+'</a></h3>'+
+      '<a href="#/recruiter/'+x.rec.toLowerCase()+'" data-nav="'+x.rec+'">'+titles[x.rec]+'</a></h3>'+
       '<p class="top-cons">'+topLine+'</p>'+
       '<ul class="vlist">'+
       '<li class="up"><span><b>'+x.advanced+'</b> advanced (<b>'+pct1(x.advanced,x.rows.length)+'</b>) · <b>'+x.c["Submitted to Client"]+'</b> to client · <b>'+x.f.interview+'</b> interviews</span></li>'+
       '<li class="down"><span><b>'+x.due+'</b> follow-ups due · <b>'+x.c["No Response - Closed"]+'</b> closed, no response</span></li>'+
       (share?'<li class="down"><span><b>'+share+'%</b> of book = '+esc(x.tops[0].name.split(" ")[0])+' + '+esc(x.tops[1].name.split(" ")[0])+'</span></li>'
-            :'<li class="up"><span><b>'+x.c["Vendor Replied"]+'</b> vendor replies in range</span></li>')+
+            :'<li class="up"><span><b>'+x.c["Vendor Replied"]+'</b> vendor replies</span></li>')+
       '</ul></article>';
   }).join("");
   document.getElementById("perfCaveat").textContent=
-    "Statuses = mailbox evidence only."+(DATE.from<="2026-12-10"?" Rohait's mail starts Dec 10.":"");
+    "Statuses = mailbox evidence only. Rohait's mail starts Dec 10.";
 }
 renderPerf();
 
 /* ---------- recruiter cards ---------- */
 function renderRecCards(){
-  document.getElementById("recGridSub").textContent=rangeShort()+" · click a card for their page";
+  document.getElementById("recGridSub").textContent="Dec 1–28 · click a card for their page";
   document.getElementById("recruiters").innerHTML=RECRUITERS.map(function(rec){
   var rows=rowsOf(rec), f=funnelOf(rows), c=f.counts, info=REC[rec];
   var tops=topConsultants(rows,3);
@@ -1333,7 +1419,7 @@ function renderRecCards(){
       '<div class="who"><div class="name">'+rec+'</div><div class="role">'+info.title+'</div></div>'+
       '<div class="go">View page &rarr;</div></div>'+
     '<div class="rec-body">'+
-      '<div class="rec-headline"><span class="big num">'+rows.length+'</span><span class="biglab">submissions · '+rangeShort()+'</span></div>'+
+      '<div class="rec-headline"><span class="big num">'+rows.length+'</span><span class="biglab">submissions · Dec 1–28</span></div>'+
       '<div class="sharebar" aria-hidden="true"><i style="width:'+pct(rows.length,ROWS.length)+'%"></i></div>'+
       '<div class="sharelab num">'+pct(rows.length,ROWS.length)+'% of team · '+vendorsFor(rec,rows)+' vendors · last '+fmtDate(lastActivity(rows))+'</div>'+
       '<div class="rec-stats">'+
@@ -1344,7 +1430,7 @@ function renderRecCards(){
         stat(followDueFor(rec,rows),"Follow-ups due",followDueFor(rec,rows)?"alert":"")+
         stat(c["No Response - Closed"],"Closed · no reply")+
       '</div>'+
-      '<div class="rec-tags">'+(isAllTime()?info.tags:["<b>"+pct1(c["Offer - Rate Discussion"]+f.client,rows.length)+"</b> advanced","<b>"+f.interview+"</b> interviews"]).map(function(t){return '<span class="rec-tag">'+t+'</span>';}).join("")+'</div>'+
+      '<div class="rec-tags">'+info.tags.map(function(t){return '<span class="rec-tag">'+t+'</span>';}).join("")+'</div>'+
       '<div class="chip-label">Most marketed</div><div class="chips">'+
         tops.map(function(t){return '<span class="chip">'+esc(t.name)+' <b class="num">'+t.n+'</b></span>';}).join("")+
       '</div>'+split+
@@ -1382,20 +1468,20 @@ function renderFunnelInsights(){
   document.getElementById("insights").innerHTML =
     (tops.length
       ? '<li><span class="tag tag-gold">Concentration</span><br><b>'+tops[0].n+' ('+pct(tops[0].n,ROWS.length)+'%)</b> for '+esc(tops[0].name)+(tops[1]?' · next: '+esc(tops[1].name.split(" ")[0])+' '+tops[1].n:"")+'</li>'
-      : '<li><span class="tag tag-gold">Concentration</span><br>No submissions in this range</li>')+
+      : '<li><span class="tag tag-gold">Concentration</span><br>No submissions</li>')+
     '<li><span class="tag tag-red">Bottleneck</span><br><b>'+C["Offer - Rate Discussion"]+'</b> at rate stage → only <b>'+F.client+'</b> to client</li>'+
     '<li><span class="tag tag-red">Backlog</span><br><b>'+due+'</b> follow-ups due · <b>'+(C["Submitted to Client"]+F.interview)+'</b> live client-stage</li>'+
     '<li><span class="tag tag-green">Interviews</span><br>'+(F.interview
       ? '<b>'+F.interview+'</b> · '+intBy.map(function(x){return x.rec+" "+x.n;}).join(" · ")
-      : 'None in this range')+'</li>';
+      : 'None yet')+'</li>';
 }
 renderFunnelInsights();
 
 /* ---------- activity chart ---------- */
 function dayChart(rowsByRec, singleColor){
-  var days=rangeDays();
-  if(!days.length) return {html:'<div class="chart-empty">No days in this range.</div>',
-    peak:{day:DATE.from,total:0},maxDay:1,days:0};
+  var days=allDays();
+  if(!days.length) return {html:'<div class="chart-empty">No days to show.</div>',
+    peak:{day:DATA_FROM,total:0},maxDay:1,days:0};
   var perDay=days.map(function(day){
     var by={}, total=0;
     Object.keys(rowsByRec).forEach(function(rec){
@@ -1421,16 +1507,16 @@ function dayChart(rowsByRec, singleColor){
 function renderChart(){
   var allByRec={}; RECRUITERS.forEach(function(rec){allByRec[rec]=rowsOf(rec);});
   var chart=dayChart(allByRec,null);
-  document.getElementById("activitySub").textContent=rangeShort()+(DATE.from<="2026-12-10"?" · Rohait from Dec 10":"");
+  document.getElementById("activitySub").textContent="Dec 1–28 · Rohait from Dec 10";
   document.getElementById("chart").innerHTML=chart.html;
   document.getElementById("chart").setAttribute("aria-label",
-    "Stacked bar chart of submissions per day, "+rangeLabel()+", by recruiter");
+    "Stacked bar chart of submissions per day, December 1 to 28, by recruiter");
   document.getElementById("chartLegend").innerHTML=RECRUITERS.map(function(rec){
     return '<span><span class="dot" style="background:'+REC[rec].color+'"></span>'+rec+' ('+allByRec[rec].length+')</span>';
   }).join("");
   document.getElementById("chartNote").innerHTML=ROWS.length
     ? "Peak <b>"+fmtDate(chart.peak.day)+"</b> · <b>"+chart.peak.total+"</b> submissions. Tap a bar for the split."
-    : "No submissions in this range.";
+    : "No submissions.";
 }
 renderChart();
 
@@ -1466,7 +1552,7 @@ function renderOverviewConsultants(){
   consList=consultantList(ROWS);
   document.getElementById("consultants").innerHTML=consList.length
     ? consultantRowsHTML(consList,true,"data-consultant")
-    : '<tr><td colspan="5">No submissions in this range.</td></tr>';
+    : '<tr><td colspan="5">No submissions.</td></tr>';
 }
 renderOverviewConsultants();
 
@@ -1483,13 +1569,14 @@ function overdueExtra(r){
   return ' · follow-up '+fmtDate(r.follow)+(d>0?' (<span class="overdue">'+d+'d overdue</span>)':d===0?' (due Dec 28)':'');
 }
 function oldest(rows){return rows.slice().sort(function(a,b){return a.updated<b.updated?-1:a.updated>b.updated?1:0;});}
-function attCard(title,sub,itemsHTML,btnAttr,btnLabel){
+function attCard(title,sub,itemsHTML,btnAttr,btnLabel,def){
   return '<div class="card att"><h3>'+title+'<span class="cnt">'+sub+'</span></h3>'+
+    (def?'<p class="att-def">'+def+'</p>':"")+
     (itemsHTML?'<ul>'+itemsHTML+'</ul>':'<p class="empty-state">None.</p>')+
     (btnAttr?'<button type="button" class="more-btn" '+btnAttr+'>'+btnLabel+'</button>':'')+'</div>';
 }
 function renderAttention(){
-  document.getElementById("attentionSub").textContent="Oldest first · "+(isAllTime()?"as of Dec 28":rangeShort());
+  document.getElementById("attentionSub").textContent="Oldest first · as of Dec 28";
   var interviews=oldest(ROWS.filter(function(r){return r.status==="Interview Scheduled"||r.status==="Interview Done";}));
   var clientRows=oldest(ROWS.filter(function(r){return r.status==="Submitted to Client";}));
   var rateRows=oldest(ROWS.filter(function(r){return r.status==="Offer - Rate Discussion";}));
@@ -1512,7 +1599,7 @@ renderAttention();
 
 /* ---------- glossary ---------- */
 function renderGlossaryDQ(){
-document.getElementById("glossarySub").textContent=isAllTime()?"Count = rows today":"Count = rows in range";
+document.getElementById("glossarySub").textContent="Count = rows as of Dec 28";
 document.getElementById("glossary").innerHTML=STATUS_ORDER.map(function(s){
   return '<div>'+pill(s)+'<p>'+STATUS_DEF[s]+'</p><span class="gn num">'+C[s]+'</span></div>';
 }).join("");
@@ -1545,8 +1632,8 @@ function fillSelect(el,allLabel,values){
   el.innerHTML='<option value="">'+allLabel+'</option>'+values.map(function(v){
     return '<option value="'+esc(v.value)+'">'+esc(v.label)+'</option>';}).join("");
 }
-function statusOptions(counts){
-  return STATUS_ORDER.filter(function(s){return !counts||counts[s]>0;}).map(function(s){
+function statusOptions(counts,includeZero){
+  return STATUS_ORDER.filter(function(s){return !counts||counts[s]>0||includeZero;}).map(function(s){
     return {value:s,label:s+(counts?" ("+counts[s]+")":"")};}).concat([
     {value:"__interviews",label:"Interviews (scheduled + done)"},
     {value:"__overdue",label:"Follow-up due on/before Dec 28"}]);
@@ -1591,20 +1678,26 @@ var fRec=document.getElementById("fRecruiter"),fMb=document.getElementById("fMai
     fQ=document.getElementById("fSearch");
 function refillExplorerSelects(){
   var keep={rec:fRec.value,mb:fMb.value,con:fCon.value,st:fSt.value};
-  fillSelect(fRec,"All recruiters",RECRUITERS.map(function(r){return {value:r,label:r+" ("+rowsOf(r).length+")"};}));
+  var pool=secPool("overall",ALL_ROWS);
+  fillSelect(fRec,"All recruiters",RECRUITERS.map(function(r){
+    return {value:r,label:r+" ("+pool.filter(function(x){return x.recruiter===r;}).length+")"};}));
   var mailboxes=[]; ALL_ROWS.forEach(function(r){if(mailboxes.indexOf(r.mailbox)<0)mailboxes.push(r.mailbox);});
   fillSelect(fMb,"All mailboxes",mailboxes.sort().map(function(m){return {value:m,label:m==="Ethan"?"Ethan (Suresh alias)":m};}));
+  var poolCons={}; consultantList(pool).forEach(function(e){poolCons[e.name]=e.rows.length;});
   fillSelect(fCon,"All consultants",consList.map(function(e){
-    return {value:e.name,label:(e.name==="__blank"?"(name not recorded)":e.name)+" ("+e.rows.length+")"};}));
-  fillSelect(fSt,"All statuses",statusOptions(C));
+    return {value:e.name,label:(e.name==="__blank"?"(name not recorded)":e.name)+" ("+(poolCons[e.name]||0)+")"};}));
+  fillSelect(fSt,"All statuses",statusOptions(byStatus(pool),true));
   fRec.value=keep.rec; fMb.value=keep.mb; fSt.value=keep.st;
   fCon.value=consList.some(function(e){return e.name===keep.con;})?keep.con:"";
-  document.getElementById("explorerSub").textContent=ROWS.length+" rows · filter & search";
+  var st=SEC_DATE.overall;
+  document.getElementById("explorerSub").textContent=
+    pool.length+" row"+(pool.length===1?"":"s")+" · "+fmtRangeShort(st.from,st.to)+" · filter & search";
 }
 refillExplorerSelects();
 function renderExplorer(){
   var q=fQ.value.trim().toLowerCase();
-  var rows=sortRows(ROWS.filter(function(r){
+  var pool=secPool("overall",ALL_ROWS);
+  var rows=sortRows(pool.filter(function(r){
     if(fRec.value&&r.recruiter!==fRec.value) return false;
     if(fMb.value&&r.mailbox!==fMb.value) return false;
     if(fCon.value&&((r.consultant.trim()||"__blank")!==fCon.value)) return false;
@@ -1613,12 +1706,14 @@ function renderExplorer(){
     return true;
   }));
   renderTable(document.getElementById("rowsBody"),document.getElementById("rowsNote"),
-    document.getElementById("fCount"),rows,ROWS.length,true);
+    document.getElementById("fCount"),rows,pool.length,true);
 }
 [fRec,fMb,fCon,fSt].forEach(function(el){el.addEventListener("change",renderExplorer);});
 fQ.addEventListener("input",renderExplorer);
 document.getElementById("fClear").addEventListener("click",function(){
-  fRec.value="";fMb.value="";fCon.value="";fSt.value="";fQ.value="";renderExplorer();
+  fRec.value="";fMb.value="";fCon.value="";fSt.value="";fQ.value="";
+  SEC_DATE.overall={preset:"all",from:DATA_FROM,to:AS_OF};
+  syncSecDateUI("overall"); refillExplorerSelects(); renderExplorer();
 });
 function gotoExplorer(){document.getElementById("explorer").scrollIntoView({behavior:"smooth",block:"start"});}
 document.getElementById("view-overview").addEventListener("click",function(ev){
@@ -1634,6 +1729,7 @@ document.getElementById("view-overview").addEventListener("keydown",function(ev)
   var c=ev.target&&ev.target.closest?ev.target.closest("[data-consultant]"):null;
   if(c){ev.preventDefault();fCon.value=c.getAttribute("data-consultant");renderExplorer();gotoExplorer();}
 });
+syncSecDateUI("overall");
 renderExplorer();
 
 /* ---------- consultants tab ---------- */
@@ -1666,7 +1762,7 @@ function recomputeCons(){
   };
   document.getElementById("consSub").textContent=
     consTotalsData.consultants+" named consultants · "+consTotalsData.applied+" of "+ROWS.length+
-    " submissions · "+(isAllTime()?"through Dec 28":rangeShort());
+    " submissions · through Dec 28";
   document.getElementById("consTotals").innerHTML=
     consTotal("users",consTotalsData.consultants,"Consultants")+
     consTotal("send",consTotalsData.applied,"Applied")+
@@ -1741,7 +1837,7 @@ function renderCons(){
     list.length+" of "+CONS.length+" consultants";
   document.getElementById("consGrid").innerHTML=list.length
     ?list.map(consCardHTML).join("")
-    :'<p class="cons-empty">'+(ROWS.length?"No consultants match these filters.":"No submissions in this date range.")+'</p>';
+    :'<p class="cons-empty">No consultants match these filters.</p>';
 }
 cpSearch.addEventListener("input",renderCons);
 cpRec.addEventListener("change",renderCons);
@@ -1776,6 +1872,8 @@ document.getElementById("view-consultants").addEventListener("click",function(ev
   if(!btn) return;
   navigate("overview",{scroll:false});
   fRec.value="";fMb.value="";fSt.value="";fQ.value="";
+  SEC_DATE.overall={preset:"all",from:DATA_FROM,to:AS_OF};
+  syncSecDateUI("overall"); refillExplorerSelects();
   fCon.value=btn.getAttribute("data-cons-view");
   renderExplorer();
   gotoExplorer();
@@ -1786,24 +1884,42 @@ var currentRec=null;
 var rfCon=document.getElementById("rfConsultant"),rfSt=document.getElementById("rfStatus"),
     rfMb=document.getElementById("rfMailbox"),rfQ=document.getElementById("rfSearch");
 
+function refillRecSelects(){
+  if(!currentRec) return;
+  var keep={con:rfCon.value,st:rfSt.value,mb:rfMb.value};
+  var rows=rowsOf(currentRec), pool=secPool(currentRec,rows);
+  var poolCons={}; consultantList(pool).forEach(function(e){poolCons[e.name]=e.rows.length;});
+  fillSelect(rfCon,"All consultants",consultantList(rows).map(function(e){
+    return {value:e.name,label:(e.name==="__blank"?"(name not recorded)":e.name)+" ("+(poolCons[e.name]||0)+")"};}));
+  fillSelect(rfSt,"All statuses",statusOptions(byStatus(pool),true));
+  var mbs=[]; rows.forEach(function(r){if(mbs.indexOf(r.mailbox)<0)mbs.push(r.mailbox);});
+  document.getElementById("rfMailboxWrap").style.display=mbs.length>1?"":"none";
+  fillSelect(rfMb,"All mailboxes",mbs.sort().map(function(m){return {value:m,label:m==="Ethan"?"Ethan (alias)":m};}));
+  rfCon.value=keep.con; rfSt.value=keep.st; rfMb.value=keep.mb;
+}
 function renderRecTable(){
   if(!currentRec) return;
-  var rows=rowsOf(currentRec);
+  var pool=secPool(currentRec,rowsOf(currentRec));
   var q=rfQ.value.trim().toLowerCase();
-  var filtered=sortRows(rows.filter(function(r){
+  var filtered=sortRows(pool.filter(function(r){
     if(rfCon.value&&((r.consultant.trim()||"__blank")!==rfCon.value)) return false;
     if(!matchesStatus(r,rfSt.value)) return false;
     if(rfMb.value&&r.mailbox!==rfMb.value) return false;
     if(q&&(r.consultant+" "+r.role+" "+r.vendor+" "+r.status).toLowerCase().indexOf(q)<0) return false;
     return true;
   }));
+  var st=SEC_DATE[currentRec];
+  document.getElementById("recTableSub").textContent=
+    pool.length+" row"+(pool.length===1?"":"s")+" · "+fmtRangeShort(st.from,st.to)+" · filter & search";
   renderTable(document.getElementById("rfBody"),document.getElementById("rfNote"),
-    document.getElementById("rfCount"),filtered,rows.length,false);
+    document.getElementById("rfCount"),filtered,pool.length,false);
 }
 [rfCon,rfSt,rfMb].forEach(function(el){el.addEventListener("change",renderRecTable);});
 rfQ.addEventListener("input",renderRecTable);
 document.getElementById("rfClear").addEventListener("click",function(){
-  rfCon.value="";rfSt.value="";rfMb.value="";rfQ.value="";renderRecTable();
+  rfCon.value="";rfSt.value="";rfMb.value="";rfQ.value="";
+  if(currentRec) SEC_DATE[currentRec]={preset:"all",from:DATA_FROM,to:AS_OF};
+  syncSecDateUI("recruiter"); refillRecSelects(); renderRecTable();
 });
 
 function showRecruiter(rec){
@@ -1818,7 +1934,7 @@ function showRecruiter(rec){
   hero.innerHTML='<span class="ads-wm" aria-hidden="true">ADS</span><div class="rh-top"><div class="avatar" aria-hidden="true">'+avatarImg(rec)+'</div>'+
     '<div><h2>'+rec+'</h2><div class="rh-role">'+info.title+' · Analytical Data Solutions</div></div></div>'+
     '<div class="rh-summary">'+
-    '<div class="rh-stat"><div class="rv num">'+rows.length+'</div><div class="rl">Submissions'+(isAllTime()?"":" · "+rangeShort())+' · '+pct(rows.length,ROWS.length)+'% of team</div></div>'+
+    '<div class="rh-stat"><div class="rv num">'+rows.length+'</div><div class="rl">Submissions · '+pct(rows.length,ROWS.length)+'% of team</div></div>'+
     '<div class="rh-stat"><div class="rv num">'+f.engaged+' <small style="font-size:20px;opacity:.8">'+pct(f.engaged,rows.length)+'%</small></div><div class="rl">Vendor responses</div></div>'+
     '<div class="rh-stat"><div class="rv num">'+c["Offer - Rate Discussion"]+'</div><div class="rl">Rate discussion</div></div>'+
     '<div class="rh-stat"><div class="rv num">'+c["Submitted to Client"]+'</div><div class="rl">To client</div></div>'+
@@ -1829,11 +1945,11 @@ function showRecruiter(rec){
     '<span class="num"><b>'+pct(f.engaged,rows.length)+'%</b> · '+f.engaged+' of '+rows.length+' submissions</span></div>'+
     '<div class="rh-track" role="progressbar" aria-label="Vendor response rate for '+rec+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct(f.engaged,rows.length)+'">'+
     '<i style="width:'+pct(f.engaged,rows.length)+'%"></i></div></div>'+
-    '<div class="rh-cover">'+(isAllTime()?"":rangeLabel()+" · ")+info.coverage+(tops.length?' · Most marketed: '+tops.map(function(t){return esc(t.name)+' ('+t.n+')';}).join(', '):'')+'</div>';
+    '<div class="rh-cover">'+info.coverage+(tops.length?' · Most marketed: '+tops.map(function(t){return esc(t.name)+' ('+t.n+')';}).join(', '):'')+'</div>';
 
   var rk=[
     {v:rows.length,l:"Submissions",d:pct(rows.length,ROWS.length)+"% of team",kc:info.color,icon:"send",ring:pct(rows.length,ROWS.length),ringLabel:pct(rows.length,ROWS.length)+"% of team"},
-    {v:vendorsFor(rec,rows),l:"Vendor contacts",d:isAllTime()?"In tracker":"Distinct in range",kc:"#3a3b3e",icon:"users",ring:100,ringLabel:"vendor contacts in tracker"},
+    {v:vendorsFor(rec,rows),l:"Vendor contacts",d:"In tracker",kc:"#3a3b3e",icon:"users",ring:100,ringLabel:"vendor contacts in tracker"},
     {v:f.engaged+"<small>"+pct(f.engaged,rows.length)+"%</small>",l:"Vendor responded",d:"Replied or further",kc:"#2f6fd0",icon:"reply",ring:pct(f.engaged,rows.length),ringLabel:pct(f.engaged,rows.length)+"% of submissions"},
     {v:f.client,l:"To client",d:"Incl. "+f.interview+" interviews",kc:"#146c3c",icon:"building",ring:Math.max(4,pct(f.client,rows.length)),ringLabel:pct(f.client,rows.length)+"% of submissions"},
     {v:followDueFor(rec,rows),l:"Follow-ups due",d:"Last activity "+fmtDate(lastActivity(rows)),kc:"#c0392b",icon:"bell",ring:pct(followDueFor(rec,rows),rows.length),ringLabel:pct(followDueFor(rec,rows),rows.length)+"% of submissions",wide:true}
@@ -1853,20 +1969,20 @@ function showRecruiter(rec){
   }).join("");
 
   document.getElementById("recChartTitle").textContent=rec+"'s activity by day";
-  document.getElementById("recChartSub").textContent=rangeShort()+" · "+info.coverage;
+  document.getElementById("recChartSub").textContent=info.coverage;
   var byRec={}; byRec[rec]=rows;
   var rc=dayChart(byRec,info.color);
   document.getElementById("recChart").innerHTML=rc.html;
   var activeDays={}; rows.forEach(function(r){if(r.applied)activeDays[r.applied]=1;});
   document.getElementById("recChartNote").innerHTML=rows.length
     ? "Peak <b>"+fmtDate(rc.peak.day)+"</b> · <b>"+rc.peak.total+"</b> submissions · active <b>"+Object.keys(activeDays).length+"</b> of "+rc.days+" days."
-    : "No submissions in this range.";
+    : "No submissions.";
 
   document.getElementById("recConsTitle").textContent=rec+"\u2019s consultants";
   var list=consultantList(rows);
   document.getElementById("recConsultants").innerHTML=list.length
     ? consultantRowsHTML(list,false,"data-rec-consultant")
-    : '<tr><td colspan="5">No submissions in this range.</td></tr>';
+    : '<tr><td colspan="5">No submissions.</td></tr>';
   document.querySelectorAll("[data-rec-consultant]").forEach(function(el){
     function go(){rfCon.value=el.getAttribute("data-rec-consultant");renderRecTable();
       document.getElementById("recExplorer").scrollIntoView({behavior:"smooth",block:"start"});}
@@ -1892,7 +2008,8 @@ function showRecruiter(rec){
       '<li><span class="who num">'+blankN+'</span> rows unnamed</li>'+
       '<li><span class="who num">'+c["Applied"]+'</span> still “Applied” — no reply recorded</li>'+
       '<li><span class="who num">'+c["Rejected"]+'</span> rejections · <span class="who num">'+c["No Response - Closed"]+'</span> closed, no response<div class="meta">Last activity '+fmtDate(lastActivity(rows))+' · '+info.coverage+'</div></li>',
-      null,"");
+      null,"",
+      "\u201cBook\u201d means "+rec+"\u2019s full list of submissions. This is a quick check of its overall state \u2014 unnamed rows, no replies, rejections and closed items.");
   document.querySelectorAll("[data-rec-status]").forEach(function(el){
     el.addEventListener("click",function(){
       var v=el.getAttribute("data-rec-status");
@@ -1903,13 +2020,10 @@ function showRecruiter(rec){
   });
 
   document.getElementById("recTableTitle").textContent=rec+"'s submissions";
-  fillSelect(rfCon,"All consultants",list.map(function(e){
-    return {value:e.name,label:(e.name==="__blank"?"(name not recorded)":e.name)+" ("+e.rows.length+")"};}));
-  fillSelect(rfSt,"All statuses",statusOptions(c));
-  var mbs=[]; rows.forEach(function(r){if(mbs.indexOf(r.mailbox)<0)mbs.push(r.mailbox);});
-  document.getElementById("rfMailboxWrap").style.display=mbs.length>1?"":"none";
-  fillSelect(rfMb,"All mailboxes",mbs.sort().map(function(m){return {value:m,label:m==="Ethan"?"Ethan (alias)":m};}));
   rfCon.value="";rfSt.value="";rfMb.value="";rfQ.value="";
+  refillRecSelects();
+  rfCon.value="";rfSt.value="";rfMb.value="";
+  syncSecDateUI("recruiter");
   renderRecTable();
 }
 
@@ -1928,9 +2042,9 @@ var EF={
 };
 var EF_HOUR_LAB=["8a","9a","10a","11a","12p","1p","2p","3p","4p"];
 var EF_HOUR_FULL=["8-9 a.m.","9-10 a.m.","10-11 a.m.","11 a.m.-12 p.m.","12-1 p.m.","1-2 p.m.","2-3 p.m.","3-4 p.m.","4-5 p.m."];
-function efIdx(){var out=[];EF_DAYS.forEach(function(d,i){if(inRange(d))out.push(i);});return out;}
+function efIdx(){return EF_DAYS.map(function(_,i){return i;});}
 function efTotal(rec){var idx=efIdx();return idx.reduce(function(a,i){return a+EF[rec].daily[i];},0);}
-function efRangeTotal(){return RECRUITERS.reduce(function(a,rec){return a+efTotal(rec);},0);}
+function efGrandTotal(){return RECRUITERS.reduce(function(a,rec){return a+efTotal(rec);},0);}
 function efBusiest(rec){
   var idx=efIdx(),bi=idx.length?idx[0]:-1;
   idx.forEach(function(i){if(EF[rec].daily[i]>EF[rec].daily[bi])bi=i;});
@@ -1952,23 +2066,19 @@ function hourChartHTML(hours,color,tall){
 
 /* person summary cards */
 function renderEfPeople(){
-  var idx=efIdx(), teamTotal=efRangeTotal();
+  var idx=efIdx(), teamTotal=efGrandTotal();
   document.getElementById("efSub").textContent=
-    "Sent mail · "+rangeShort()+" · "+idx.length+" business day"+(idx.length===1?"":"s")+" · weekends & US holidays excluded";
-  document.getElementById("efHourSub").textContent=
-    "Hour sent, Central · 8 a.m.–5 p.m."+(isAllTime()?"":" · all time Dec 1–28");
-  document.getElementById("efTeamSub").textContent=isAllTime()
-    ? "979 emails · peak 8–9 a.m. · quietest 4–5 p.m."
-    : "Hour detail · all time Dec 1–28 · 979 emails";
-  document.getElementById("efDaySub").textContent=idx.length+" business days · "+rangeShort();
-  document.getElementById("efPeopleNote").textContent=isAllTime()
-    ? "Suresh = Suresh + Ethan mailboxes combined. Ashok is shown here for email activity; the performance summary still excludes him. Rohait's mail starts Dec 10, Ashok's Dec 16 — averages are per business day across all 19 days."
-    : "Suresh = Suresh + Ethan mailboxes combined. Averages are per business day in "+rangeShort()+". Hour-of-day charts below stay all-time (Dec 1–28) — sent-time detail isn't split by day.";
+    "Sent mail · Dec 1–28 · "+idx.length+" business days · weekends & US holidays excluded";
+  document.getElementById("efHourSub").textContent="Hour sent, Central · 8 a.m.–5 p.m.";
+  document.getElementById("efTeamSub").textContent="979 emails · peak 8–9 a.m. · quietest 4–5 p.m.";
+  document.getElementById("efDaySub").textContent=idx.length+" business days · Dec 1–28";
+  document.getElementById("efPeopleNote").textContent=
+    "Suresh = Suresh + Ethan mailboxes combined. Ashok is shown here for email activity; the performance summary still excludes him. Rohait's mail starts Dec 10, Ashok's Dec 16 — averages are per business day across all 19 days.";
   document.getElementById("efPeople").innerHTML=RECRUITERS.map(function(rec){
   var total=efTotal(rec), busy=efBusiest(rec), pq=efPeakQuiet(EF[rec].hours);
   return '<article class="ef-person" style="--rc:'+REC[rec].color+'">'+
     '<div class="avatar" aria-hidden="true">'+avatarImg(rec)+'</div>'+
-    '<div class="pn">'+rec+'</div><div class="psub">'+((rec==="Kranthi"&&!isAllTime())?rangeShort():EF[rec].sub)+'</div>'+
+    '<div class="pn">'+rec+'</div><div class="psub">'+EF[rec].sub+'</div>'+
     '<div class="big num">'+total+'</div><div class="biglab">emails sent · '+pct(total,teamTotal)+'% of team</div>'+
     '<div class="ef-stats">'+
       '<div class="ef-stat"><div class="ev num">'+(idx.length?(total/idx.length).toFixed(1):"0.0")+'</div><div class="el">avg / business day</div></div>'+
@@ -2000,10 +2110,8 @@ function renderEfDaily(){
   }).join(""):'<div class="chart-empty">No business days in this range.</div>';
   var bi=0; totals.forEach(function(v,k){if(v>totals[bi])bi=k;});
   var shown=RECRUITERS.filter(function(r){return efOn[r];});
-  document.getElementById("efDailyNote").innerHTML=!idx.length
-    ? "Weekends and US holidays have no marketing mail, so this range has no business days."
-    : shown.length
-    ? "Peak <b>"+EF_WD[idx[bi]]+" "+fmtDate(EF_DAYS[idx[bi]])+"</b> · <b>"+totals[bi]+"</b> emails ("+shown.join(" + ")+")."+(isAllTime()?" Dec 4 and Dec 24 were near-silent (4 each, full team).":"")
+  document.getElementById("efDailyNote").innerHTML=shown.length
+    ? "Peak <b>"+EF_WD[idx[bi]]+" "+fmtDate(EF_DAYS[idx[bi]])+"</b> · <b>"+totals[bi]+"</b> emails ("+shown.join(" + ")+"). Dec 4 and Dec 24 were near-silent (4 each, full team)."
     : "Everyone is hidden — tap a name above to bring them back.";
 }
 function renderEfToggles(){
@@ -2069,103 +2177,34 @@ function renderEfTable(){
       RECRUITERS.map(function(rec){return '<td class="r num">'+EF[rec].daily[i]+'</td>';}).join("")+
       '<td class="r num total">'+totals[k]+'</td></tr>';
   }).join("");
-  if(!idx.length) body='<tr><td colspan="6">No business days in this range.</td></tr>';
   body+='<tr><td><b>Total</b></td>'+RECRUITERS.map(function(rec){
     return '<td class="r num total">'+efTotal(rec)+'</td>';}).join("")+
-    '<td class="r num total">'+efRangeTotal()+'</td></tr>';
+    '<td class="r num total">'+efGrandTotal()+'</td></tr>';
   document.getElementById("efTable").innerHTML=body;
 }
 renderEfTable();
 function renderEF(){renderEfPeople();renderEfToggles();renderEfDaily();renderEfTable();}
 
 
-/* ---------- date filter ---------- */
+/* ---------- header lede per view ---------- */
 function refreshLede(){
   var el=document.getElementById("lede");
   if(currentView&&RECRUITERS.indexOf(currentView)>=0){
-    el.innerHTML="<span><b>"+currentView+"</b> · funnel / activity / consultants / submissions</span>"+
-      (isAllTime()?"":"<span class=\"sep\">/</span><span>"+rangeShort()+"</span>");
+    el.innerHTML="<span><b>"+currentView+"</b> · funnel / activity / consultants / submissions</span>";
   }else if(currentView==="consultants"){
     el.innerHTML="<span><b>"+consTotalsData.consultants+"</b> consultants</span><span class=\"sep\">/</span>"+
       "<span><b>"+consTotalsData.applied+"</b> applied</span><span class=\"sep\">/</span>"+
       "<span><b>"+consTotalsData.advanced+"</b> advanced</span><span class=\"sep\">/</span>"+
-      "<span><b>"+consTotalsData.interviews+"</b> interviews</span>"+
-      (isAllTime()?"":"<span class=\"sep\">/</span><span>"+rangeShort()+"</span>");
+      "<span><b>"+consTotalsData.interviews+"</b> interviews</span>";
   }else if(currentView==="email"){
-    el.innerHTML=isAllTime()
-      ? "<span><b>979</b> emails sent</span><span class=\"sep\">/</span>"+
-        "<span><b>19</b> business days</span><span class=\"sep\">/</span>"+
-        "<span>peak <b>8-9 a.m.</b> CT</span><span class=\"sep\">/</span>"+
-        "<span>quietest <b>4-5 p.m.</b></span>"
-      : "<span><b>"+efRangeTotal()+"</b> emails sent</span><span class=\"sep\">/</span>"+
-        "<span><b>"+efIdx().length+"</b> business days</span><span class=\"sep\">/</span>"+
-        "<span>"+rangeShort()+"</span>";
+    el.innerHTML="<span><b>979</b> emails sent</span><span class=\"sep\">/</span>"+
+      "<span><b>19</b> business days</span><span class=\"sep\">/</span>"+
+      "<span>peak <b>8-9 a.m.</b> CT</span><span class=\"sep\">/</span>"+
+      "<span>quietest <b>4-5 p.m.</b></span>";
   }else{
     el.innerHTML=overviewLedeHTML();
   }
 }
-function renderDateBar(){
-  document.querySelectorAll("[data-preset]").forEach(function(b){
-    b.setAttribute("aria-pressed",b.getAttribute("data-preset")===DATE.preset?"true":"false");
-  });
-  document.getElementById("dbCustom").hidden=DATE.preset!=="custom";
-  document.getElementById("dbReset").hidden=isAllTime();
-  document.getElementById("dbRange").innerHTML=
-    '<b class="db-pop num">'+ROWS.length+'</b> submissions <span class="db-sep">·</span> '+
-    rangeLabel()+' <span class="db-sep">·</span> <b class="num">'+efRangeTotal()+'</b> emails';
-}
-function applyDate(preset,from,to){
-  DATE={preset:preset,from:from,to:to};
-  ROWS=isAllTime()?ALL_ROWS:ALL_ROWS.filter(function(r){return inRange(r.applied);});
-  recomputeGlobals();
-  renderDateBar();
-  renderLedeNav();
-  renderKpis(); renderPerf(); renderRecCards(); renderFunnelInsights(); renderChart();
-  renderOverviewConsultants(); renderAttention(); renderGlossaryDQ();
-  refillExplorerSelects(); renderExplorer();
-  renderConsTab(); renderEF();
-  if(currentRec){
-    var q=rfQ.value;
-    showRecruiter(currentRec);
-    if(q){rfQ.value=q; renderRecTable();}
-  }
-  refreshLede();
-}
-var PRESETS={
-  all:function(){return [DATA_FROM,AS_OF];},
-  today:function(){return [AS_OF,AS_OF];},
-  last7:function(){return [shiftDate(AS_OF,-6),AS_OF];},
-  last30:function(){return [shiftDate(AS_OF,-29),AS_OF];},
-  month:function(){return [AS_OF.slice(0,8)+"01",AS_OF];}
-};
-document.querySelectorAll("[data-preset]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var preset=btn.getAttribute("data-preset");
-    if(preset==="custom"){
-      var f=document.getElementById("dbFrom").value||DATA_FROM;
-      var t=document.getElementById("dbTo").value||AS_OF;
-      if(f>t){var tmp=f;f=t;t=tmp;
-        document.getElementById("dbFrom").value=f;document.getElementById("dbTo").value=t;}
-      applyDate("custom",f,t);
-    }else{
-      var r=PRESETS[preset]();
-      applyDate(preset,r[0],r[1]);
-    }
-  });
-});
-["dbFrom","dbTo"].forEach(function(id){
-  document.getElementById(id).addEventListener("change",function(){
-    var f=document.getElementById("dbFrom").value, t=document.getElementById("dbTo").value;
-    if(!f||!t) return;
-    if(f>t){var tmp=f;f=t;t=tmp;
-      document.getElementById("dbFrom").value=f;document.getElementById("dbTo").value=t;}
-    applyDate("custom",f,t);
-  });
-});
-document.getElementById("dbReset").addEventListener("click",function(){
-  applyDate("all",DATA_FROM,AS_OF);
-});
-renderDateBar();
 
 /* ---------- routing ----------
    Navigation is driven directly in-page: tab, card and back-link clicks are
