@@ -191,6 +191,14 @@
   .rec-top .who{min-width:0;flex:1}
   .rec-top .name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:.03em;text-transform:uppercase}
   .rec-top .role{color:var(--muted);font-size:14px;font-weight:600}
+  .lead-badge{display:inline-flex;align-items:center;vertical-align:middle;margin-left:9px;
+    font-family:"Barlow",sans-serif;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:#2a1e04;background:linear-gradient(180deg,#ffd97a,#e8b45a);border-radius:999px;padding:3px 10px;
+    box-shadow:0 3px 10px rgba(232,180,90,.35);white-space:nowrap}
+  .verdict .verdict-role{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:5px}
+  .ef-person .ptitle{color:var(--muted);font-size:13px;font-weight:700;line-height:1.3;margin-top:4px;
+    min-height:2.6em;display:flex;align-items:flex-start;justify-content:center}
+  .ef-hour-head .ef-role{color:var(--muted);font-size:13px;font-weight:700;margin-top:3px;line-height:1.3}
   .rec-top .go{flex:none;font-weight:800;font-size:14.5px;color:var(--rc);white-space:nowrap;
     border:1.5px solid var(--rc);border-radius:999px;padding:7px 15px;background:var(--surface)}
   .rec:hover .go{background:var(--rc);color:#fff}
@@ -756,9 +764,9 @@
         <table class="perf-table" aria-label="Performance comparison for Suresh, Kranthi and Rohait">
           <thead><tr>
             <th scope="col">Measure</th>
-            <th scope="col"><a class="perf-who" href="#/recruiter/suresh" data-nav="Suresh"><span class="avatar" data-avatar="Suresh" aria-hidden="true"></span><span><span class="pn">Suresh</span><span class="pr">incl. Ethan mailbox</span></span></a></th>
-            <th scope="col"><a class="perf-who" href="#/recruiter/kranthi" data-nav="Kranthi"><span class="avatar" data-avatar="Kranthi" aria-hidden="true"></span><span><span class="pn">Kranthi</span><span class="pr" id="perfPrK">Dec 1–28</span></span></a></th>
-            <th scope="col"><a class="perf-who" href="#/recruiter/rohait" data-nav="Rohait"><span class="avatar" data-avatar="Rohait" aria-hidden="true"></span><span><span class="pn">Rohait</span><span class="pr">mail from Dec 10</span></span></a></th>
+            <th scope="col"><a class="perf-who" href="#/recruiter/suresh" data-nav="Suresh"><span class="avatar" data-avatar="Suresh" aria-hidden="true"></span><span><span class="pn">Suresh</span><span class="pr">Sr Sales Manager · incl. Ethan mailbox</span></span></a></th>
+            <th scope="col"><a class="perf-who" href="#/recruiter/kranthi" data-nav="Kranthi"><span class="avatar" data-avatar="Kranthi" aria-hidden="true"></span><span><span class="pn">Kranthi</span><span class="pr" id="perfPrK">Client Delivery Manager · Dec 1–28</span></span></a></th>
+            <th scope="col"><a class="perf-who" href="#/recruiter/rohait" data-nav="Rohait"><span class="avatar" data-avatar="Rohait" aria-hidden="true"></span><span><span class="pn">Rohait</span><span class="pr">Lead Bench Sales Recruiter · mail from Dec 10</span></span></a></th>
           </tr></thead>
           <tbody id="perfBody"></tbody>
         </table>
@@ -1176,10 +1184,11 @@ var REC = {
   Rohait:{color:"#c2610a",title:"Lead Bench Sales Recruiter",initials:"R",
     tags:["<b>2.3%</b> advanced","<b>103</b> rows unnamed"],
     coverage:"Mail from Dec 10"},
-  Ashok:{color:"#7c3aed",title:"Manager – Sales",initials:"A",
+  Ashok:{color:"#7c3aed",title:"Manager-Sales",initials:"A",
     tags:["<b>1</b> at rate discussion","<b>52</b> vendor contacts"],
     coverage:"Mail from Dec 13"}
 };
+function leadBadge(rec){return rec==="Ashok"?'<span class="lead-badge">Lead</span>':"";}
 var STATUS_ORDER = ["Applied","Vendor Replied","Offer - Rate Discussion","Submitted to Client","Interview Scheduled","Interview Done","Rejected","No Response - Closed"];
 var STATUS_PILL = {"Applied":"p-applied","Vendor Replied":"p-replied","Offer - Rate Discussion":"p-rate","Submitted to Client":"p-client","Interview Scheduled":"p-interview","Interview Done":"p-interview","Rejected":"p-rejected","No Response - Closed":"p-closed"};
 var STATUS_COLOR = {"Applied":"#8a94a6","Vendor Replied":"#2f6fd0","Offer - Rate Discussion":"#d98a06","Submitted to Client":"#8b46c7","Interview Scheduled":"#22a35c","Interview Done":"#146c3c","Rejected":"#c0392b","No Response - Closed":"#c9ccd1"};
@@ -1342,7 +1351,7 @@ function renderPerf(){
   var totDue=data.reduce(function(a,x){return a+x.due;},0);
   document.getElementById("perfSub").textContent=
     "Through Dec 28 · Advanced = rate / client / interview";
-  var pk=document.getElementById("perfPrK"); if(pk) pk.textContent="Dec 1–28";
+  var pk=document.getElementById("perfPrK"); if(pk) pk.textContent="Client Delivery Manager · Dec 1–28";
   function pt(icon,value,label){
     return '<div class="perf-total"><span class="perf-ico" aria-hidden="true">'+iconSVG(icon)+'</span>'+
       '<div class="pt"><div class="v num">'+value+'</div><div class="l">'+label+'</div></div></div>';
@@ -1386,6 +1395,7 @@ function renderPerf(){
     return '<article class="verdict" style="--rc:'+REC[x.rec].color+'">'+
       '<h3><span class="avatar" aria-hidden="true">'+avatarImg(x.rec)+'</span>'+
       '<a href="#/recruiter/'+x.rec.toLowerCase()+'" data-nav="'+x.rec+'">'+titles[x.rec]+'</a></h3>'+
+      '<p class="verdict-role">'+REC[x.rec].title+'</p>'+
       '<p class="top-cons">'+topLine+'</p>'+
       '<ul class="vlist">'+
       '<li class="up"><span><b>'+x.advanced+'</b> advanced (<b>'+pct1(x.advanced,x.rows.length)+'</b>) · <b>'+x.c["Submitted to Client"]+'</b> to client · <b>'+x.f.interview+'</b> interviews</span></li>'+
@@ -1416,7 +1426,7 @@ function renderRecCards(){
   function stat(v,label,cls){return '<div class="rstat '+(cls||"")+'"><div class="rv num">'+v+'</div><div class="rl">'+label+'</div></div>';}
   return '<a class="rec" href="#/recruiter/'+rec.toLowerCase()+'" data-rec-link="'+rec+'" style="--rc:'+info.color+'" aria-label="Open '+rec+'\'s page">'+
     '<div class="rec-top"><div class="avatar" aria-hidden="true">'+avatarImg(rec)+'</div>'+
-      '<div class="who"><div class="name">'+rec+'</div><div class="role">'+info.title+'</div></div>'+
+      '<div class="who"><div class="name">'+rec+leadBadge(rec)+'</div><div class="role">'+info.title+'</div></div>'+
       '<div class="go">View page &rarr;</div></div>'+
     '<div class="rec-body">'+
       '<div class="rec-headline"><span class="big num">'+rows.length+'</span><span class="biglab">submissions · Dec 1–28</span></div>'+
@@ -1932,7 +1942,7 @@ function showRecruiter(rec){
   hero.style.background="";
   hero.style.setProperty("--rh-accent",(AVATAR[rec]||{}).glow||"#5b93e6");
   hero.innerHTML='<span class="ads-wm" aria-hidden="true">ADS</span><div class="rh-top"><div class="avatar" aria-hidden="true">'+avatarImg(rec)+'</div>'+
-    '<div><h2>'+rec+'</h2><div class="rh-role">'+info.title+' · Analytical Data Solutions</div></div></div>'+
+    '<div><h2>'+rec+leadBadge(rec)+'</h2><div class="rh-role">'+info.title+' · Analytical Data Solutions</div></div></div>'+
     '<div class="rh-summary">'+
     '<div class="rh-stat"><div class="rv num">'+rows.length+'</div><div class="rl">Submissions · '+pct(rows.length,ROWS.length)+'% of team</div></div>'+
     '<div class="rh-stat"><div class="rv num">'+f.engaged+' <small style="font-size:20px;opacity:.8">'+pct(f.engaged,rows.length)+'%</small></div><div class="rl">Vendor responses</div></div>'+
@@ -2038,7 +2048,7 @@ var EF={
   Suresh:{daily:[52,42,21,1,58,30,21,5,21,32,30,14,17,41,25,26,3,1,10],hours:[62,76,67,37,12,32,75,62,27],sub:"Suresh + Ethan mailboxes"},
   Kranthi:{daily:[3,15,7,3,0,7,5,0,0,0,12,10,11,10,6,1,12,1,0],hours:[19,26,13,10,20,5,4,5,1],sub:"Dec 1-28"},
   Rohait:{daily:[0,0,0,0,0,0,0,12,52,35,59,36,81,38,39,25,31,0,1],hours:[127,109,69,15,33,20,12,18,6],sub:"Mail from Dec 10"},
-  Ashok:{daily:[0,0,0,0,0,0,0,0,0,0,0,2,2,1,2,2,6,2,0],hours:[5,2,1,1,1,2,1,4,0],sub:"Lead · mail from Dec 16"}
+  Ashok:{daily:[0,0,0,0,0,0,0,0,0,0,0,2,2,1,2,2,6,2,0],hours:[5,2,1,1,1,2,1,4,0],sub:"Mail from Dec 16"}
 };
 var EF_HOUR_LAB=["8a","9a","10a","11a","12p","1p","2p","3p","4p"];
 var EF_HOUR_FULL=["8-9 a.m.","9-10 a.m.","10-11 a.m.","11 a.m.-12 p.m.","12-1 p.m.","1-2 p.m.","2-3 p.m.","3-4 p.m.","4-5 p.m."];
@@ -2078,7 +2088,7 @@ function renderEfPeople(){
   var total=efTotal(rec), busy=efBusiest(rec), pq=efPeakQuiet(EF[rec].hours);
   return '<article class="ef-person" style="--rc:'+REC[rec].color+'">'+
     '<div class="avatar" aria-hidden="true">'+avatarImg(rec)+'</div>'+
-    '<div class="pn">'+rec+'</div><div class="psub">'+EF[rec].sub+'</div>'+
+    '<div class="pn">'+rec+leadBadge(rec)+'</div><div class="ptitle">'+REC[rec].title+'</div><div class="psub">'+EF[rec].sub+'</div>'+
     '<div class="big num">'+total+'</div><div class="biglab">emails sent · '+pct(total,teamTotal)+'% of team</div>'+
     '<div class="ef-stats">'+
       '<div class="ef-stat"><div class="ev num">'+(idx.length?(total/idx.length).toFixed(1):"0.0")+'</div><div class="el">avg / business day</div></div>'+
@@ -2136,7 +2146,7 @@ document.getElementById("efHours").innerHTML=RECRUITERS.map(function(rec){
   var pq=efPeakQuiet(EF[rec].hours);
   return '<div class="card ef-hour-card">'+
     '<div class="ef-hour-head"><div class="avatar" aria-hidden="true">'+avatarImg(rec)+'</div>'+
-    '<h3>'+rec+'</h3>'+
+    '<div><h3>'+rec+leadBadge(rec)+'</h3><div class="ef-role">'+REC[rec].title+'</div></div>'+
     '<div class="peak">Peak <b>'+EF_HOUR_FULL[pq.peak]+'</b> ('+EF[rec].hours[pq.peak]+')<br>Quietest <b>'+EF_HOUR_FULL[pq.quiet]+'</b> ('+EF[rec].hours[pq.quiet]+')</div></div>'+
     '<div class="hour-chart" role="img" aria-label="'+rec+' emails by hour, 8 a.m. to 5 p.m. Central">'+hourChartHTML(EF[rec].hours,REC[rec].color)+'</div></div>';
 }).join("");
