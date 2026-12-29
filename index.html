@@ -764,9 +764,9 @@
         <table class="perf-table" aria-label="Performance comparison for Suresh, Kranthi and Rohait">
           <thead><tr>
             <th scope="col">Measure</th>
-            <th scope="col"><a class="perf-who" href="#/recruiter/suresh" data-nav="Suresh"><span class="avatar" data-avatar="Suresh" aria-hidden="true"></span><span><span class="pn">Suresh</span><span class="pr">Sr Sales Manager · incl. Ethan mailbox</span></span></a></th>
-            <th scope="col"><a class="perf-who" href="#/recruiter/kranthi" data-nav="Kranthi"><span class="avatar" data-avatar="Kranthi" aria-hidden="true"></span><span><span class="pn">Kranthi</span><span class="pr" id="perfPrK">Client Delivery Manager · Dec 1–28</span></span></a></th>
-            <th scope="col"><a class="perf-who" href="#/recruiter/rohait" data-nav="Rohait"><span class="avatar" data-avatar="Rohait" aria-hidden="true"></span><span><span class="pn">Rohait</span><span class="pr">Lead Bench Sales Recruiter · mail from Dec 10</span></span></a></th>
+            <th scope="col"><a class="perf-who" href="#/recruiter/suresh" data-nav="Suresh"><span class="avatar" data-avatar="Suresh" aria-hidden="true"></span><span><span class="pn">Suresh</span><span class="pr">Sr. Bench Sales Recruiter · incl. Ethan mailbox</span></span></a></th>
+            <th scope="col"><a class="perf-who" href="#/recruiter/kranthi" data-nav="Kranthi"><span class="avatar" data-avatar="Kranthi" aria-hidden="true"></span><span><span class="pn">Kranthi</span><span class="pr" id="perfPrK">Sr. Bench Sales Recruiter · Dec 1–28</span></span></a></th>
+            <th scope="col"><a class="perf-who" href="#/recruiter/rohait" data-nav="Rohait"><span class="avatar" data-avatar="Rohait" aria-hidden="true"></span><span><span class="pn">Rohait</span><span class="pr">Sr. Bench Sales Recruiter · mail from Dec 10</span></span></a></th>
           </tr></thead>
           <tbody id="perfBody"></tbody>
         </table>
@@ -1175,16 +1175,16 @@ document.querySelectorAll("[data-sec-date]").forEach(function(box){
 });
 var RECRUITERS = ["Suresh","Kranthi","Rohait","Ashok"];
 var REC = {
-  Suresh:{color:"#2456a6",title:"Sr Sales Manager",initials:"S",
+  Suresh:{color:"#2456a6",title:"Sr. Bench Sales Recruiter",initials:"S",
     tags:["<b>4</b> interviews — all of the team\u2019s","<b>72%</b> Harish + Ruthvik"],
     coverage:"Dec 1–28 · Ethan alias mailbox incl."},
-  Kranthi:{color:"#0d7a6e",title:"Client Delivery Manager",initials:"K",
+  Kranthi:{color:"#0d7a6e",title:"Sr. Bench Sales Recruiter",initials:"K",
     tags:["<b>18.9%</b> advanced — best rate","<b>0</b> interviews yet"],
     coverage:"Dec 1–28"},
-  Rohait:{color:"#c2610a",title:"Lead Bench Sales Recruiter",initials:"R",
+  Rohait:{color:"#c2610a",title:"Sr. Bench Sales Recruiter",initials:"R",
     tags:["<b>2.3%</b> advanced","<b>103</b> rows unnamed"],
     coverage:"Mail from Dec 10"},
-  Ashok:{color:"#7c3aed",title:"Manager-Sales",initials:"A",
+  Ashok:{color:"#7c3aed",title:"Lead Bench Sales Recruiter",initials:"A",
     tags:["<b>1</b> at rate discussion","<b>52</b> vendor contacts"],
     coverage:"Mail from Dec 13"}
 };
@@ -1351,7 +1351,7 @@ function renderPerf(){
   var totDue=data.reduce(function(a,x){return a+x.due;},0);
   document.getElementById("perfSub").textContent=
     "Through Dec 28 · Advanced = rate / client / interview";
-  var pk=document.getElementById("perfPrK"); if(pk) pk.textContent="Client Delivery Manager · Dec 1–28";
+  var pk=document.getElementById("perfPrK"); if(pk) pk.textContent="Sr. Bench Sales Recruiter · Dec 1–28";
   function pt(icon,value,label){
     return '<div class="perf-total"><span class="perf-ico" aria-hidden="true">'+iconSVG(icon)+'</span>'+
       '<div class="pt"><div class="v num">'+value+'</div><div class="l">'+label+'</div></div></div>';
